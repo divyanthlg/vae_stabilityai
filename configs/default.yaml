@@ -1,0 +1,38 @@
+# ── Model ────────────────────────────────────────────────────────────────────
+vae:
+  model_id: "stabilityai/sd-vae-ft-mse"
+  image_size: 256          # Input image resolution
+
+compression:
+  latent_dim: 128          # Final compact vector size (try 64, 128, 256)
+
+policy:
+  action_dim: 2            # [linear_vel, angular_vel]
+  extra_dim: 0             # Set > 0 if feeding IMU/heading/goal
+  hidden_dim: 256
+
+# ── Data ─────────────────────────────────────────────────────────────────────
+data:
+  raw_dir: "data/raw"               # Raw images + labels
+  processed_dir: "data/processed"   # After preprocessing
+  image_subdir: "images"
+  labels_file: "labels.csv"         # CSV: filename, linear_vel, angular_vel
+  val_split: 0.15
+  num_workers: 4
+
+# ── Training ─────────────────────────────────────────────────────────────────
+training:
+  batch_size: 32
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  epochs: 100
+  grad_clip: 1.0
+  save_every: 10           # Save checkpoint every N epochs
+  checkpoint_dir: "checkpoints"
+  log_dir: "logs"
+
+# ── Deploy ───────────────────────────────────────────────────────────────────
+deploy:
+  checkpoint: "checkpoints/best.pt"
+  max_linear_vel: 1.0      # m/s — scale Tanh output to real units
+  max_angular_vel: 0.5     # rad/s

@@ -1,0 +1,29 @@
+# Data — managed by rsync, NOT git
+data/
+
+# Checkpoints — too big for git, managed by rsync
+checkpoints/
+
+# Logs
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+venv/
+.venv/
+env/
+
+# HuggingFace cache
+.cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store

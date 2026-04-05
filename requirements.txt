@@ -1,0 +1,10 @@
+torch>=2.0
+torchvision>=0.15
+diffusers>=0.28
+huggingface_hub>=0.23
+accelerate
+pillow
+pyyaml
+pandas
+matplotlib
+tqdm
